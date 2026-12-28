@@ -1,4 +1,4 @@
-# pdf-redact
+# pdfredact
 
 Finds every PDF under a directory, permanently removes the strings you supply,
 and writes a verified, redacted copy near each original. Originals are never
@@ -8,14 +8,14 @@ changed. If a copy cannot be fully checked, it is not written.
 
 Once the snap is published in the Snap Store:
 
-    sudo snap install pdf-redact
+    sudo snap install pdfredact
 
 OCR data is included. The snap is strictly confined: PDFs, secrets files and
 reports must be in your home directory, and not in a hidden directory at its top
 level. Paths such as `/srv` and `/tmp` do not work. For drives under `/media`,
 `/run/media` or `/mnt`, first run:
 
-    sudo snap connect pdf-redact:removable-media
+    sudo snap connect pdfredact:removable-media
 
 ### Build the snap yourself
 
@@ -23,7 +23,7 @@ level. Paths such as `/srv` and `/tmp` do not work. For drives under `/media`,
     sudo snap install lxd && sudo lxd init --auto
     sudo usermod -aG lxd "$USER"   # then log out and back in
     snapcraft pack
-    sudo snap install --dangerous ./pdf-redact_0.1.0_*.snap
+    sudo snap install --dangerous ./pdfredact_0.1.0_*.snap
 
 ### With pip (Ubuntu 24.04)
 
@@ -32,7 +32,7 @@ Needs Python 3.11 or later.
     sudo apt install git python3-venv tesseract-ocr tesseract-ocr-eng
     python3 -m venv ~/.venvs/pdf-redact
     ~/.venvs/pdf-redact/bin/pip install git+https://github.com/jtarleton/pdf-redact.git
-    ~/.venvs/pdf-redact/bin/pdf-redact --help
+    ~/.venvs/pdf-redact/bin/pdfredact --help
 
 After installation the tool makes no network calls.
 
@@ -58,8 +58,8 @@ Labels are printed and used in file names, so they must not contain a secret.
 
 ## Usage
 
-    pdf-redact DIR --secrets-file secrets.txt --dry-run   # look first
-    pdf-redact DIR --secrets-file secrets.txt
+    pdfredact DIR --secrets-file secrets.txt --dry-run   # look first
+    pdfredact DIR --secrets-file secrets.txt
 
 | Option | Effect |
 |---|---|
@@ -141,14 +141,14 @@ GitHub Actions builds and tests the snap for amd64 and arm64 on every push. To
 let it publish as well, do this once with an Ubuntu One account:
 
     snapcraft login
-    snapcraft register pdf-redact
-    snapcraft export-login --snaps=pdf-redact \
+    snapcraft register pdfredact
+    snapcraft export-login --snaps=pdfredact \
         --acls package_access,package_push,package_update,package_release login.txt
     gh secret set STORE_LOGIN --repo jtarleton/pdf-redact < login.txt
     rm login.txt
 
 Pushes to `main` then go to the `edge` channel. Tags such as `v0.1.0` go to
-`stable`, which is what `snap install pdf-redact` uses.
+`stable`, which is what `snap install pdfredact` uses.
 
 ## Licence
 

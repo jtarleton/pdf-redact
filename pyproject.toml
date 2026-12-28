@@ -16,7 +16,7 @@ dependencies = ["pymupdf>=2.3", "pypdf>=5"]
 dev = ["pytest>=8"]
 
 [project.scripts]
-pdf-redact = "pdf_redact.cli:main"
+pdfredact = "pdf_redact.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

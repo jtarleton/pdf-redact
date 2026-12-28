@@ -1,4 +1,4 @@
-"""Check an installed pdf-redact snap. Needs reportlab, pillow and pypdf.
+"""Check an installed pdfredact snap. Needs reportlab, pillow and pypdf.
 
 Uses fake data, and works in the home directory because the snap is confined.
 """
@@ -32,7 +32,7 @@ with (
     scan.save(root / "scan.pdf", resolution=200)
 
     subprocess.run(
-        ["snap", "run", "pdf-redact", name, "--secrets-file", "-"]
+        ["snap", "run", "pdfredact", name, "--secrets-file", "-"]
         + ["--report", report.name],
         input="SSN = 123-45-6789\n",
         text=True,

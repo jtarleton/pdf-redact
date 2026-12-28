@@ -28,7 +28,7 @@ class _Parser(argparse.ArgumentParser):
 
 def _parser() -> argparse.ArgumentParser:
     parser = _Parser(
-        prog="pdf-redact",
+        prog="pdfredact",
         allow_abbrev=False,
         description="Permanently remove secrets from every PDF under a directory. "
         "Verified copies go to redacted/ beside each original.",

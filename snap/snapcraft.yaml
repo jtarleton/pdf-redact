@@ -1,4 +1,4 @@
-name: pdf-redact
+name: pdfredact
 base: core24
 version: "0.1.0" # keep in step with pyproject.toml
 summary: Permanently redact strings you supply from PDFs
@@ -10,7 +10,7 @@ description: |
   PDFs, secrets files and reports must be in your home directory, outside
   hidden top-level directories. To use removable media, first run:
 
-      sudo snap connect pdf-redact:removable-media
+      sudo snap connect pdfredact:removable-media
 
 license: AGPL-3.0-or-later
 source-code: https://github.com/jtarleton/pdf-redact
@@ -23,8 +23,8 @@ platforms:
   arm64:
 
 apps:
-  pdf-redact:
-    command: bin/pdf-redact
+  pdfredact:
+    command: bin/pdfredact
     plugs:
       - home
       - removable-media
@@ -33,7 +33,7 @@ apps:
       TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata
 
 parts:
-  pdf-redact:
+  pdfredact:
     plugin: python
     source: .
     stage-packages:
