@@ -6,8 +6,6 @@ changed. If a copy cannot be fully checked, it is not written.
 
 ## Install
 
-Once the snap is published in the Snap Store:
-
     sudo snap install pdfredact
 
 OCR data is included. The snap is strictly confined: PDFs, secrets files and
