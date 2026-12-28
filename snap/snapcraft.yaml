@@ -1,0 +1,40 @@
+name: pdf-redact
+base: core24
+version: "0.1.0" # keep in step with pyproject.toml
+summary: Permanently redact strings you supply from PDFs
+description: |
+  Finds every PDF under a directory, permanently removes the strings you
+  supply, and writes a verified, redacted copy near each original. Originals
+  are never changed. If a copy cannot be fully checked, it is not written.
+
+  PDFs, secrets files and reports must be in your home directory, outside
+  hidden top-level directories. To use removable media, first run:
+
+      sudo snap connect pdf-redact:removable-media
+
+license: AGPL-3.0-or-later
+source-code: https://github.com/jtarleton/pdf-redact
+
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  pdf-redact:
+    command: bin/pdf-redact
+    plugs:
+      - home
+      - removable-media
+    environment:
+      # PyMuPDF bundles the Tesseract engine but not its language data.
+      TESSDATA_PREFIX: $SNAP/usr/share/tesseract-ocr/5/tessdata
+
+parts:
+  pdf-redact:
+    plugin: python
+    source: .
+    stage-packages:
+      - tesseract-ocr-eng

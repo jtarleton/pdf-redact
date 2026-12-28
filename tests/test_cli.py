@@ -15,6 +15,8 @@ import pymupdf
 import pytest
 from helpers import ADDRESS, LINES, NAME, SSN, assert_clean, mupdf_text, scan, text_pdf
 
+from pdf_redact.cli import _write_report
+
 SECRETS_TEXT = f"SSN = {SSN}\nNAME = {NAME}\nADDRESS = {ADDRESS}\n"
 COMMAND = [sys.executable, "-m", "pdf_redact.cli"]
 
@@ -271,3 +273,18 @@ def test_hidden_prompt(root):
     assert process.wait(timeout=30) == 0
     assert_clean(screen)
     assert b"SSN x1" in screen
+
+
+def test_report_temp_file_is_not_hidden(tmp_path, monkeypatch):
+    """A strictly confined snap cannot create dotfiles directly in $HOME."""
+    names = []
+    replace = os.replace
+
+    def spy(source, target):
+        names.append(os.path.basename(source))
+        replace(source, target)
+
+    monkeypatch.setattr(os, "replace", spy)
+    _write_report(tmp_path / "r.json", [], [], False)
+    assert len(names) == 1 and not names[0].startswith(".")
+    assert os.listdir(tmp_path) == ["r.json"]

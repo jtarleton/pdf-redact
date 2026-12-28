@@ -136,7 +136,8 @@ def _write_report(path: Path, results, warnings: list[str], dry_run: bool) -> No
         ],
     }
     # mkstemp makes the file private; the rename keeps a half-written one away.
-    handle, temp = tempfile.mkstemp(".tmp", ".pdf-redact-report-", path.parent)
+    # Its name has no leading dot: snaps cannot write dotfiles directly in $HOME.
+    handle, temp = tempfile.mkstemp(".tmp", "pdf-redact-report-", path.parent)
     try:
         with os.fdopen(handle, "w", encoding="utf-8") as out:
             json.dump(report, out, indent=2)

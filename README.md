@@ -4,13 +4,34 @@ Finds every PDF under a directory, permanently removes the strings you supply,
 and writes a verified, redacted copy near each original. Originals are never
 changed. If a copy cannot be fully checked, it is not written.
 
-## Install (Ubuntu 24.04)
+## Install
+
+Once the snap is published in the Snap Store:
+
+    sudo snap install pdf-redact
+
+OCR data is included. The snap is strictly confined: PDFs, secrets files and
+reports must be in your home directory, and not in a hidden directory at its top
+level. Paths such as `/srv` and `/tmp` do not work. For drives under `/media`,
+`/run/media` or `/mnt`, first run:
+
+    sudo snap connect pdf-redact:removable-media
+
+### Build the snap yourself
+
+    sudo snap install snapcraft --classic
+    sudo snap install lxd && sudo lxd init --auto
+    sudo usermod -aG lxd "$USER"   # then log out and back in
+    snapcraft pack
+    sudo snap install --dangerous ./pdf-redact_0.1.0_*.snap
+
+### With pip (Ubuntu 24.04)
 
 Needs Python 3.11 or later.
 
-    sudo apt install python3-venv tesseract-ocr tesseract-ocr-eng
+    sudo apt install git python3-venv tesseract-ocr tesseract-ocr-eng
     python3 -m venv ~/.venvs/pdf-redact
-    ~/.venvs/pdf-redact/bin/pip install /path/to/pdf-redactor
+    ~/.venvs/pdf-redact/bin/pip install git+https://github.com/jtarleton/pdf-redact.git
     ~/.venvs/pdf-redact/bin/pdf-redact --help
 
 After installation the tool makes no network calls.
@@ -113,3 +134,27 @@ All fixtures are generated from fake data.
     # or on Ubuntu, without network access
     docker build -f Dockerfile.test -t pdf-redact-test .
     docker run --rm --network none pdf-redact-test
+
+## Publishing the snap
+
+GitHub Actions builds and tests the snap for amd64 and arm64 on every push. To
+let it publish as well, do this once with an Ubuntu One account:
+
+    snapcraft login
+    snapcraft register pdf-redact
+    snapcraft export-login --snaps=pdf-redact \
+        --acls package_access,package_push,package_update,package_release login.txt
+    gh secret set STORE_LOGIN --repo jtarleton/pdf-redact < login.txt
+    rm login.txt
+
+Pushes to `main` then go to the `edge` channel. Tags such as `v0.1.0` go to
+`stable`, which is what `snap install pdf-redact` uses.
+
+## Licence
+
+Copyright (C) 2026 James Tarleton. Licensed under the GNU Affero General Public
+License, version 3 or later; see [LICENSE](LICENSE). There is no warranty.
+
+PyMuPDF, which this tool depends on, is available under the AGPL or a commercial
+licence from Artifex. This project uses it under the AGPL. Anyone who
+distributes this tool, including as a snap, must also offer its source code.

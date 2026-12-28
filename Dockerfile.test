@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-venv tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home tester
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -e '.[dev]'
 COPY run-tests.sh ./
